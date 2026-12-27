@@ -1,6 +1,6 @@
 # IS-003 implementation plan
 
-Pending authorization. [Roadmap](roadmap.md) budgets human minutes including review, related tests, brief setup updates and sanitized notes in each block. Estimates assume Codex assistance and ready tools. Reasoning effort is advice, never a usage record. Dependencies are IS numbers. Commit subjects are suggestions only for real changes after review and authorization. Keep private validation and release binaries outside Git.
+See the [lifecycle register](../evidence/lifecycle-register.md) for authorization and progress. [Roadmap](roadmap.md) budgets human minutes including review, related tests, brief setup updates and sanitized notes in each block. Estimates assume Codex assistance and ready tools. Reasoning effort is advice, never a usage record. Dependencies are IS numbers. Commit subjects are suggestions only for real changes after review and authorization. Keep private validation and release binaries outside Git.
 
 | Task | Stage | Minutes | Objective | Requires | Files or components | Acceptance | Suggested commit | Effort and reason |
 | --- | --- | ---: | --- | --- | --- | --- | --- | --- |

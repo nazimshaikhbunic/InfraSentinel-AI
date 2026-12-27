@@ -1,5 +1,7 @@
 # Traceability matrix
 
+[IS-005 environment evidence](../evidence/lifecycle-register.md#is-005-development-environment) supports T01 (NFR-002) and T14 (NFR-038, NFR-039, NFR-040). NFR-001 still needs Windows 10 Home verification. Setup checks leave all application and release cases pending.
+
 See [authoritative definitions](requirements.md) and [component boundaries](architecture.md). Each row links a group of related requirements to a component and its planned test family. ACs within a row are collective checks. Some constraints require the additional checks described below. T numbers identify test families only. See [identified cases](test-plan.md) by T prefix. When implementing, translate cases into named tests and append exact test paths or manual records, outcome, environment and revision. Split a row when status differs. Pending includes deferred scope. No planned case is evidence of execution.
 
 | Test | Component | Functional and diagnostic IDs | Constraints | Acceptance | Implementation | Validation |

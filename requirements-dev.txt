@@ -1,0 +1,20 @@
+-r requirements.txt
+
+# Testing and Windows packaging
+httpx==0.29.0
+pytest==9.2.0
+pyinstaller==6.22.3
+
+# Required by the development tools above
+altgraph==0.17.5
+certifi==2026.11.20
+colorama==0.4.6
+httpcore==1.0.9
+iniconfig==2.3.1
+packaging==26.4
+pefile==2024.8.26
+pluggy==1.7.0
+Pygments==2.21.1
+pyinstaller-hooks-contrib==2026.11
+pywin32-ctypes==0.2.3
+setuptools==84.2.1
