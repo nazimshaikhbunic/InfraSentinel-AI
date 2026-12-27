@@ -1,0 +1,17 @@
+# Runtime on Windows x64, Python 3.13.3
+fastapi==0.169.0
+pydantic==2.14.4
+uvicorn==0.58.0
+
+# Required by the runtime packages above
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+h11==0.16.0
+idna==3.22
+opentelemetry-api==1.46.2
+pydantic_core==2.50.5
+starlette==1.11.2
+typing-inspection==0.4.5
+typing_extensions==4.16.0

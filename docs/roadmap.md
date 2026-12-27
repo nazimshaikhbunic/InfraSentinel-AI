@@ -2,7 +2,7 @@
 
 Internal target **12 January 2027**, expected deadline 14 January. Original total approximately 30 human hours. At most 27 scheduled hours remained before elapsed work on 27 December. This PLAN task uses part of that day's possible 3 hours. Actual elapsed time is unavailable. Do not count any of today again. From 28 December through 12 January there are 12 weekdays at one hour and four weekend days at three hours. The following estimates total 24 human hours including 2 hours contingency. No deadline extension assumed.
 
-See [task estimates](implementation-plan.md). Each task includes incremental checks, documentation and evidence notes. All work pending. IS-004 requires separate Git authorization. IS-005 onward requires Build authorization and applicable stage permissions.
+See [task estimates](implementation-plan.md). Each task includes incremental checks, documentation and evidence notes. This schedule preserves the original planning estimates. See the [lifecycle register](../evidence/lifecycle-register.md) for actual progress and authorization.
 
 | Dates | Minutes | Allocation and exit |
 | --- | ---: | --- |

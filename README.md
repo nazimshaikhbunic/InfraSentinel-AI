@@ -6,7 +6,48 @@ A Windows administrator may have a replication error, a failed DNS lookup and a 
 
 InfraSentinel AI is a planned portable Windows application for Active Directory administrators, Windows operations teams and support engineers. It will connect findings to source observations and produce a management summary alongside technical evidence.
 
-**Status — PLAN.** Requirements are approved. This repository contains planning materials only. There is no runnable build, tested collector or installation procedure yet.
+**Status — BUILD.** IS-005 established the Python development environment. The application, collector and portable package are still pending.
+
+## Windows development setup
+
+Use 64-bit Python 3.13.3 with pip and Windows PowerShell 5.1. Open PowerShell in the repository folder containing this README. Package downloads require access to PyPI during setup. The planned application must work offline.
+
+1. Check that Python reports 3.13.3 and 64 bits. If it differs, select the correct interpreter before continuing.
+
+   ```powershell
+   python -c "import platform, struct; print(platform.python_version(), struct.calcsize('P') * 8)"
+   ```
+
+2. Run this once if the project has no `.venv` folder. It creates a private package directory for this checkout.
+
+   ```powershell
+   python -m venv .venv
+   ```
+
+3. Use the environment's Python directly. No activation or execution policy change is needed. Set `$py` again in each new PowerShell session.
+
+   ```powershell
+   $py = '.\.venv\Scripts\python.exe'
+   & $py -c "import sys; print(sys.executable, sys.prefix != sys.base_prefix)"
+   & $py -m pip --version
+   ```
+
+   Look for paths inside this project's `.venv` and a result of `True` before installing anything.
+
+4. Install the development set, which includes [runtime packages](requirements.txt) plus [testing and packaging tools](requirements-dev.txt). Each `==` fixes the version, including packages required by other packages. The binary option uses prebuilt distributions.
+
+   ```powershell
+   & $py -m pip install --only-binary=:all: -r requirements-dev.txt
+   & $py -m pip check
+   & $py -c "import fastapi, uvicorn, pydantic, pytest, httpx, PyInstaller; print('Imports OK')"
+   & $py -m pytest --version
+   & $py -m PyInstaller --version
+   & $py -m pip freeze
+   ```
+
+   Expect `No broken requirements found.` and `Imports OK`. Compare the final list with both files. If a connection error precedes a missing package message, check approved package access before changing versions.
+
+The [IS-005 checks](evidence/lifecycle-register.md#is-005-development-environment) used Windows 11 x64 and pip 25.0.1. Windows 10 Home x64 remains a target awaiting verification. These steps validate dependencies only. There is no application launch command yet.
 
 ## What recovery should look like
 
