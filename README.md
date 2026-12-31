@@ -20,6 +20,10 @@ Keep PowerShell open. The launcher selects an available port on `127.0.0.1` (thi
 
 Choose **Exit** and confirm to stop the service, then close the tab. Closing the tab alone leaves the service running. Press **Ctrl+C** in the launch window to stop it if the tab is lost. For service-only checks append `--no-browser` and stop with Ctrl+C. This option does not issue an interactive session link.
 
+If **Reconnecting** appears, keep the tab open. The dashboard retains its session and retries the connection after 1, 2 and 4 seconds. Each request has a five-second timeout. After three unsuccessful retries, choose **Retry connection** to check again. **Exit** remains available. If you see **Shutdown unconfirmed**, check PowerShell and use Ctrl+C if the service is still running. Retrying the connection only checks the service. It never repeats shutdown.
+
+For **Session rejected** or a lost tab, stop any running service and relaunch. If the default browser handoff stalls for ten seconds, the launcher stops the local service and reports the timeout. Close any late tab, check the default browser and relaunch. Ctrl+C also works while the browser is opening.
+
 Use a trusted single-user Windows session. The browser removes the one-time launch code from the address bar and keeps the session only in memory. Do not share the launch URL. Refreshing or duplicating the tab cannot start another session. Stop the service and rerun the command to reconnect. If startup fails, check the default browser, local application permissions and files under `src/infrasentinel/web`. Local binding cannot protect against hostile software on the same machine.
 
 ## Run the automated checks
@@ -30,7 +34,7 @@ From the same folder run
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Tests use synthetic requests in memory and temporary loopback listeners. They require local socket access. A 30-second per-test timeout ends a stalled run. See the [IS-006 record](evidence/lifecycle-register.md#is-006-local-dashboard) for results. Manually verify default browser handoff, keyboard navigation, display scaling, Exit and Ctrl+C as a standard user with internet disconnected. Check that browser requests stay on the selected local origin. Packaging and complete offline workflows need separate validation.
+Tests use synthetic requests in memory and temporary loopback listeners. They require local socket access. Browser interaction tests use an isolated headless Chrome, Chromium or Edge profile and skip if no supported browser is found. A 30-second per-test timeout ends a stalled run. See the [shell review record](evidence/lifecycle-register.md#is-006d1-pr-2-review) for results. Manually verify default browser handoff, keyboard navigation, display scaling, Exit and Ctrl+C as a standard user with internet disconnected. Check that browser requests stay on the selected local origin. Packaging and complete offline workflows need separate validation.
 
 ## Windows development setup
 

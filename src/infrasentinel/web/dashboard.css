@@ -54,6 +54,7 @@ h1 { font-size: 21px; letter-spacing: -.45px; font-weight: 600 }
 .workspace { max-width: 1600px; margin: auto; padding: clamp(21px, 3.1vh, 40px) var(--pad);
   display: grid; gap: clamp(22px, 3.5vh, 42px) }
 #notice { color: #ffd28c; border-left: 3px solid; padding: 8px 12px; background: #29251d }
+#notice button { text-decoration: underline }
 h2, h3 { font-size: 17px; letter-spacing: -.2px; font-weight: 600 }
 h2 { margin-bottom: 13px }
 .metrics, .modes, .lower { display: grid; gap: var(--gap) }

@@ -47,4 +47,4 @@ Severity reflects potential impact. No critical finding identified. These are de
 | Low | decisions.md, ADR-04 and ADR-07 | Storage and package choices still provisional | Unnecessary alternative work | Record approvals and defer database |
 | Low | lifecycle-register.md, Plan | IS-002 still current | Misleading stage history | Close IS-002 and record active IS-003 |
 
-Retain one Python process plus the approved collector child. Keep direct calls between modules, one report and native browser UI. Avoid a job queue, database, frontend build system or second rules path. The earliest usable shell tests launch and packaging, not diagnostic readiness.
+Retain one long-running Python process plus the approved collector child. IS-006D.1 uses a [temporary browser helper](architecture.md#local-shell-lifecycle) during launch so shutdown can interrupt a stalled handoff. Keep direct calls between modules, one report and native browser UI. Avoid a job queue, database, frontend build system or second rules path. The earliest usable shell tests launch and packaging, not diagnostic readiness.

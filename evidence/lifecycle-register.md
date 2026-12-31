@@ -12,8 +12,8 @@ Source for Understand is the user's project discussion, IS-001A and explicit IS-
 | Plan | IS-004 | Completed, PLAN closed | Establish and publish the initial planning snapshot | Owner confirmed the initial commit and reported publication. PLAN approved. |
 | Build | IS-005 | Completed, BUILD started | Isolate and verify Python dependencies | Codex installed and checked the packages and documented reproduction. PR #1 merged. |
 | Build | IS-006 | Shell implemented | Launch a protected local dashboard | Owner authorized the shell only. Codex built and tested local startup, session controls, navigation and shutdown. Packaging pending. |
-| Test | Pending | Pending | Pending | Pending |
-| Review | Pending | Pending | Pending | Pending |
+| Test | IS-006D.1 | Shell regression | Exercise connection recovery and launcher lifecycle | [Local synthetic checks](#is-006d1-pr-2-review). Owner retest pending. |
+| Review | IS-006D.1 | Corrections in working tree | Address two P2 comments on PR #2 | [Review and corrective work](#is-006d1-pr-2-review). GitHub re-review pending. |
 | Document | Pending | Pending | Pending | Pending |
 | Ship | Pending | Pending | Pending | Pending |
 | Automate | Pending | Pending | Pending | Pending |
@@ -73,3 +73,28 @@ The owner-verified commit `eb05212c08766981891a7a324c39f0914e45578b` contains th
 **Troubleshooting.** A bounded sandbox probe timed out after four seconds during asyncio socket-pair creation. Local validation used approved execution outside that sandbox. The first pytest run had 15 passes and two fixture errors (WinError 5 accessing pytest's temporary directory). The tests now use the existing tests directory and a missing asset path without changing permissions. The next run passed 18 tests, then two additional session and Host checks passed in the final suite.
 
 **Outstanding.** Manual default-browser launch, keyboard and scaling review, Ctrl+C, disconnected standard-user operation, Windows 10, packaging and full T01/T02/T12-2 scenarios remain pending. No release criterion or diagnostic outcome inferred. Public summary omits local paths, raw output, session values and screenshots. Model selection, effort, rationale, usage, task duration and timestamps unavailable.
+
+## IS-006D.1 PR 2 review
+
+**1 January 2027 · Review / Build / Test.** The owner authorized local fixes and regression testing for two P2 findings in [PR #2](https://github.com/nazimshaikhbunic/InfraSentinel-AI/pull/2) on `build/IS-006-application-shell`. Verified the clean starting revision [84b30f8](https://github.com/nazimshaikhbunic/InfraSentinel-AI/commit/84b30f8ec033eebdaf39e656afe5439b21379cab) against the GitHub review. The owner reported 12 earlier manual checks passed. Those results predate these edits. No commit, publication or conversation resolution authorized.
+
+**Interaction summary (paraphrased).** Codex read the review threads and local code, explained both causes and proposed corrections before editing, and used PowerShell, pytest and headless Chrome for local checks. The owner requested the existing visual design, one-time launch and offline boundary be preserved. Scope follows [T01-3 and T12-3](../docs/test-plan.md) and [T01, T02 and T12](../docs/traceability.md), including FR-001, NFR-007, NFR-014, NFR-028, NFR-029 and NFR-034.
+
+| Finding | Cause | Correction |
+| --- | --- | --- |
+| [P2 session loss](https://github.com/nazimshaikhbunic/InfraSentinel-AI/pull/2#discussion_r5111899015) | A failed overview read erased the only session and disabled Exit after the launch secret had been consumed. | `src/infrasentinel/web/dashboard.js` retains the session, retries reads after 1, 2 and 4 seconds, then offers a manual check. One timer and one pending read at most. Exit interrupts polling. Ambiguous shutdown offers a read or Ctrl+C. Authorization rejection and acknowledged shutdown end the session. `dashboard.css` underlines only the new retry button. |
+| [P2 stalled handoff](https://github.com/nazimshaikhbunic/InfraSentinel-AI/pull/2#discussion_r5111899023) | Awaiting browser launch prevented exit polling. Cancelling the await could leave a blocked thread running. | `src/infrasentinel/launcher.py` uses a spawned helper with a ten-second deadline. Uvicorn continues polling for shutdown. The launcher reaps the helper and stops only its own pending process. `src/__main__.py` calls freeze_support before starting the application. No packaging work performed. |
+
+**Local automated evidence.** Windows build 26300, PowerShell 5.1, Python 3.13.3, synthetic data and temporary loopback listeners only. The initial sandbox run timed out after 30 seconds creating the asyncio socket pair. With approved local socket access, the unmodified suite passed 20 tests in 3.87s. The first instrumented Chrome check read the initial state too early. Waiting for the dashboard status change corrected the harness.
+
+The full working-tree run of `.\.venv\Scripts\python.exe -m pytest -q` reported **30 passed in 32.80s**, with no skips or failures.
+
+| Automated checks | Observations |
+| --- | --- |
+| [API](../tests/test_api.py) · 16 | Unchanged request boundary, one-time exchange, isolation and protected action cases passed. |
+| [Launcher](../tests/test_launcher.py) · 9 | A real spawned helper used controlled openers. Successful handoff, false return, worker start failure, private exception handling, missing files and service-only mode passed. With a blocked opener, authenticated shutdown, an advanced deadline and a simulated SIGINT handler call each released the helper and listener. Signal replay was mocked. |
+| [Browser](../tests/test_dashboard.py) with [scenarios](../tests/dashboard_scenarios.js) · 5 | Headless Chrome 159.0.8154.113 ran the shipped dashboard script with a test-only driver. Four cases controlled fetch, timers and confirmations. Observed session reuse, backoff, recovery, exhaustion, manual retry, single polling, 401/403 rejection, failed exchange, cancelled Exit, late reads and unconfirmed shutdown without POST replay. The fifth used real loopback requests for exchange, overview and confirmed shutdown. The listener closed. |
+
+**Documentation and review.** Updated [README](../README.md), [architecture](../docs/architecture.md#local-shell-lifecycle), [implementation plan](../docs/implementation-plan.md), test plan, traceability and this register. Reviewed the local diff and new tests for scope and sensitive content. `git diff --check` reported no whitespace errors. Git issued working-tree line-ending warnings. No operational inputs, raw logs, private paths or session values included in this record. Model selection, reasoning effort, selection rationale, usage and task duration unavailable.
+
+**Remaining owner checks.** Launch normally in the default Windows browser as a standard user. Verify the approved layout, interrupt only the tab's requests temporarily and restore them during retries. Repeat through exhaustion and use **Retry connection**. Confirm Exit during reconnection and check the launch window if shutdown is uncertain. Separately press Ctrl+C as the browser opens and in service-only mode. Verify return to the prompt and no leftover application helper. Physical keyboard, real default-browser delays, Windows 10, packaged execution and authorized DEV remain unverified. No acceptance criterion closed. Corrections are local and await owner review and GitHub re-review.
