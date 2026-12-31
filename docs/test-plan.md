@@ -1,6 +1,6 @@
 # IS-003 test plan
 
-All cases are **Pending**. A means automated pytest with synthetic data or mocks. M means manual acceptance with synthetic cases or public artifact inspection. D requires independent approved internal execution and private results. T15 is deferred. For each case inherit the FR, DIAG and NFR links of its family in [traceability](traceability.md). AC references below specify the focus. Use [baseline](requirements.md) as the oracle. Store expected results separately from fixtures.
+A means automated pytest with synthetic data or mocks. M means manual acceptance with synthetic cases or public artifact inspection. D requires independent approved internal execution and private results. T15 is deferred. For each case inherit the FR, DIAG and NFR links of its family in [traceability](traceability.md). AC references below specify the focus. Use [baseline](requirements.md) as the oracle. Store expected results separately from fixtures.
 
 | Case | Method | Criteria | Input and expected check | Status |
 | --- | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ All cases are **Pending**. A means automated pytest with synthetic data or mocks
 | T10-6 | M | AC-026, AC-029 | Select both snapshots and inspect all six displayed outcomes against controlled cases. Partial recovery keeps open count and links. | Pending |
 | T11-1 | M | AC-005, AC-014, AC-033, AC-034, AC-035 | Open report offline. Match executive and technical sections to dashboard, scope, synthetic labels, evidence, recommendations, verification and open limitations. | Pending |
 | T11-2 | A | AC-005, AC-034 | Import markup in observation text. Export contains escaped text only with no executable content or remote assets. | Pending |
-| T12-1 | A | AC-005, AC-021, AC-024 | Reject wrong Host, cross-origin, missing or invalid session header for reads and actions. No GET side effects, debug traces or sensitive logs. | Pending |
+| T12-1 | A | AC-005, AC-021, AC-024 | Reject wrong Host, cross-origin, missing or invalid session header for reads and actions. No GET side effects, debug traces or sensitive logs. | [Shell checks passed](../evidence/lifecycle-register.md#is-006-local-dashboard). Repeat as routes are added. |
 | T12-2 | M | AC-002, AC-004, AC-005, AC-041 | Inspect loopback binding, network behavior, hostile text rendering, shutdown and log privacy during standard-user offline import and demo. No external requests or live actions. | Pending |
 | T13-1 | M | AC-006, AC-007, AC-008, AC-009 | On reference laptop measure launch to usable UI, bundled analysis duration, peak app memory excluding browser and full walkthrough. Compare to 30 s, 10 s, below 1 GB and five minutes respectively. | Pending |
 | T14-1 | M | AC-036, AC-037, AC-038, AC-042 | Review authorized public release and history, source, AGENTS.md, tests, local automation and hosted status. Follow setup and compare limitations to actual validation. | Pending |

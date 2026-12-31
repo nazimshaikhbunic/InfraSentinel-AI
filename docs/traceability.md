@@ -6,8 +6,8 @@ See [authoritative definitions](requirements.md) and [component boundaries](arch
 
 | Test | Component | Functional and diagnostic IDs | Constraints | Acceptance | Implementation | Validation |
 | --- | --- | --- | --- | --- | --- | --- |
-| T01 | Launcher and package | Cross-cutting | NFR-001, NFR-002, NFR-004, NFR-005, NFR-006, NFR-007, NFR-008, NFR-014, NFR-040 | AC-001, AC-003, AC-036, AC-042 | Pending | Pending |
-| T02 | Dashboard and demo | FR-001, FR-002, FR-003, FR-052 | NFR-033, NFR-034, NFR-035 | AC-002, AC-004, AC-006, AC-025 | Pending | Pending |
+| T01 | Launcher and package | Cross-cutting | NFR-001, NFR-002, NFR-004, NFR-005, NFR-006, NFR-007, NFR-008, NFR-014, NFR-040 | AC-001, AC-003, AC-036, AC-042 | [Python launcher](../src/infrasentinel/launcher.py). Package pending | [Shell tests](../tests/test_launcher.py). Manual cases pending |
+| T02 | Dashboard and demo | FR-001, FR-002, FR-003, FR-052 | NFR-033, NFR-034, NFR-035 | AC-002, AC-004, AC-006, AC-025 | [Empty dashboard](../src/infrasentinel/web/index.html). Assessments pending | [IS-006 visual checks](../evidence/lifecycle-register.md#is-006-local-dashboard). Demo pending |
 | T03 | Importer and normalizer | FR-004, FR-005, FR-006, DIAG-010 | NFR-012, NFR-017, NFR-027, NFR-032 | AC-016, AC-017, AC-018, AC-025 | Pending | Pending |
 | T04 | Local assessment store | FR-007, FR-008, FR-009 | NFR-022, NFR-037 | AC-014, AC-016, AC-026, AC-041 | Pending | Pending |
 | T05 | Collector | FR-011, FR-012, FR-013, FR-014, FR-015, FR-016 | NFR-003, NFR-013, NFR-020, NFR-024, NFR-025, NFR-026 | AC-020, AC-021, AC-022, AC-023, AC-024, AC-025 | Pending | Pending |
@@ -17,7 +17,7 @@ See [authoritative definitions](requirements.md) and [component boundaries](arch
 | T09 | Correlation and guidance | FR-029, FR-030, FR-031, FR-032, FR-033, FR-034, FR-035, FR-036, FR-037, FR-038 | NFR-015, NFR-016, NFR-034, NFR-037 | AC-010, AC-011, AC-013, AC-014, AC-019, AC-034 | Pending | Pending |
 | T10 | Verifier and comparison view | FR-040, FR-041, FR-042, FR-043, FR-044, FR-045, FR-046, FR-047, FR-048, FR-049, FR-050, FR-051, FR-054 | NFR-019, NFR-037 | AC-026, AC-027, AC-028, AC-029, AC-030, AC-031, AC-032 | Pending | Pending |
 | T11 | Report and evidence view | FR-053, FR-055, FR-056, FR-057, FR-058, FR-059 | NFR-006, NFR-016, NFR-029, NFR-031, NFR-034, NFR-035 | AC-005, AC-014, AC-033, AC-034, AC-035 | Pending | Pending |
-| T12 | Launcher and local API | Cross-cutting | NFR-022, NFR-023, NFR-027, NFR-028, NFR-029, NFR-031, NFR-032 | AC-002, AC-004, AC-005, AC-021, AC-024, AC-041 | Pending | Pending |
+| T12 | Launcher and local API | Cross-cutting | NFR-022, NFR-023, NFR-027, NFR-028, NFR-029, NFR-031, NFR-032 | AC-002, AC-004, AC-005, AC-021, AC-024, AC-041 | [Shell boundary](../src/infrasentinel/api.py) | [T12-1 API](../tests/test_api.py) and [launcher](../tests/test_launcher.py) shell checks passed. T12-2 pending |
 | T13 | Performance | Cross-cutting | NFR-009, NFR-010, NFR-011 | AC-006, AC-007, AC-008, AC-009 | Pending | Pending |
 | T14 | Repository and evidence | Cross-cutting | NFR-030, NFR-038, NFR-039, NFR-040 | AC-036, AC-037, AC-038, AC-039, AC-040, AC-041, AC-042 | Pending | Pending |
 | T15 | Optional modules and UI | FR-010, FR-017, FR-026, FR-027, FR-028, FR-039, FR-060, FR-061, DIAG-006, DIAG-011, DIAG-012, DIAG-013, DIAG-014 | NFR-036 | AC-010, AC-019, AC-034 | Pending | Pending |
