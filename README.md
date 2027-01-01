@@ -6,7 +6,35 @@ A Windows administrator may have a replication error, a failed DNS lookup and a 
 
 InfraSentinel AI is a planned portable Windows application for Active Directory administrators, Windows operations teams and support engineers. It will connect findings to source observations and produce a management summary alongside technical evidence.
 
-**Status — BUILD.** IS-005 established the Python development environment. The application, collector and portable package are still pending.
+**Status — BUILD.** IS-006 provides a local dashboard shell. The connection indicator describes the local service only. All assessments and findings remain unavailable. No collector, diagnostic engine or portable package is included.
+
+## Run the dashboard on Windows
+
+After [development setup](#windows-development-setup), open Windows PowerShell in the repository root and run
+
+```powershell
+.\.venv\Scripts\python.exe .\src
+```
+
+Keep PowerShell open. The launcher selects an available port on `127.0.0.1` (this computer only) and opens the default browser after startup. Use a current browser with JavaScript enabled. Wait for **Local service connected**. Dashboard, New Assessment and Recovery Verification move focus between sections. **Planned** modes and **Later** navigation items are informational. All ten indicators start at **Not assessed**.
+
+Choose **Exit** and confirm to stop the service, then close the tab. Closing the tab alone leaves the service running. Press **Ctrl+C** in the launch window to stop it if the tab is lost. For service-only checks append `--no-browser` and stop with Ctrl+C. This option does not issue an interactive session link.
+
+If **Reconnecting** appears, keep the tab open. The dashboard retains its session and retries the connection after 1, 2 and 4 seconds. Each request has a five-second timeout. After three unsuccessful retries, choose **Retry connection** to check again. **Exit** remains available. If you see **Shutdown unconfirmed**, check PowerShell and use Ctrl+C if the service is still running. Retrying the connection only checks the service. It never repeats shutdown.
+
+For **Session rejected** or a lost tab, stop any running service and relaunch. If the default browser handoff stalls for ten seconds, the launcher stops the local service and reports the timeout. Close any late tab, check the default browser and relaunch. Ctrl+C also works while the browser is opening.
+
+Use a trusted single-user Windows session. The browser removes the one-time launch code from the address bar and keeps the session only in memory. Do not share the launch URL. Refreshing or duplicating the tab cannot start another session. Stop the service and rerun the command to reconnect. If startup fails, check the default browser, local application permissions and files under `src/infrasentinel/web`. Local binding cannot protect against hostile software on the same machine.
+
+## Run the automated checks
+
+From the same folder run
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Tests use synthetic requests in memory and temporary loopback listeners. They require local socket access. Browser interaction tests use an isolated headless Chrome, Chromium or Edge profile and skip if no supported browser is found. A 30-second per-test timeout ends a stalled run. See the [shell review record](evidence/lifecycle-register.md#is-006d1-pr-2-review) for results. Manually verify default browser handoff, keyboard navigation, display scaling, Exit and Ctrl+C as a standard user with internet disconnected. Check that browser requests stay on the selected local origin. Packaging and complete offline workflows need separate validation.
 
 ## Windows development setup
 
@@ -47,7 +75,7 @@ Use 64-bit Python 3.13.3 with pip and Windows PowerShell 5.1. Open PowerShell in
 
    Expect `No broken requirements found.` and `Imports OK`. Compare the final list with both files. If a connection error precedes a missing package message, check approved package access before changing versions.
 
-The [IS-005 checks](evidence/lifecycle-register.md#is-005-development-environment) used Windows 11 x64 and pip 25.0.1. Windows 10 Home x64 remains a target awaiting verification. These steps validate dependencies only. There is no application launch command yet.
+The [IS-005 checks](evidence/lifecycle-register.md#is-005-development-environment) used Windows 11 x64 and pip 25.0.1. Windows 10 Home x64 remains a target awaiting verification. Return to [Run the dashboard](#run-the-dashboard-on-windows) after setup.
 
 ## What recovery should look like
 

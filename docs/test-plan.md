@@ -1,11 +1,12 @@
 # IS-003 test plan
 
-All cases are **Pending**. A means automated pytest with synthetic data or mocks. M means manual acceptance with synthetic cases or public artifact inspection. D requires independent approved internal execution and private results. T15 is deferred. For each case inherit the FR, DIAG and NFR links of its family in [traceability](traceability.md). AC references below specify the focus. Use [baseline](requirements.md) as the oracle. Store expected results separately from fixtures.
+A means automated pytest with synthetic data or mocks. M means manual acceptance with synthetic cases or public artifact inspection. D requires independent approved internal execution and private results. T15 is deferred. For each case inherit the FR, DIAG and NFR links of its family in [traceability](traceability.md). AC references below specify the focus. Use [baseline](requirements.md) as the oracle. Store expected results separately from fixtures.
 
 | Case | Method | Criteria | Input and expected check | Status |
 | --- | --- | --- | --- | --- |
 | T01-1 | M | AC-001, AC-036 | Clean supported Windows without Python or developer tools, offline and standard user. Unpack to spaced path, launch from another directory, verify assets, close and check workers exit. | Pending |
 | T01-2 | M | AC-003, AC-042 | Follow Python fallback on reference Windows. Missing asset or occupied port gives safe failure or alternate port. Check documented prerequisites. | Pending |
+| T01-3 | A | AC-003, AC-042 | Exercise startup, failure, timeout, service-only mode and shutdown with a blocked browser helper. Verify listener and process cleanup and safe errors. | [Shell results](../evidence/lifecycle-register.md#is-006d1-pr-2-review). Physical Ctrl+C and default browser pending. |
 | T02-1 | M | AC-002, AC-004, AC-006, AC-025 | Without AD, internet or elevation, run healthy and partial demos. Inspect all modes, textual severity, keyboard navigation, expected versus available counts and explicit unavailable checks. No blanket health claim. | Pending |
 | T03-1 | A | AC-016, AC-018 | Compare English showrepl CSV containing quoted partition and JSON equivalent. Same scoped facts, no invented DNS. Repeat with BOM and supported encodings. | Pending |
 | T03-2 | A | AC-017 | Truncated JSON, duplicate keys or IDs, dangling refs, excessive depth, oversized input, wrong type or unknown schema version yields bounded validation error. | Pending |
@@ -32,8 +33,9 @@ All cases are **Pending**. A means automated pytest with synthetic data or mocks
 | T10-6 | M | AC-026, AC-029 | Select both snapshots and inspect all six displayed outcomes against controlled cases. Partial recovery keeps open count and links. | Pending |
 | T11-1 | M | AC-005, AC-014, AC-033, AC-034, AC-035 | Open report offline. Match executive and technical sections to dashboard, scope, synthetic labels, evidence, recommendations, verification and open limitations. | Pending |
 | T11-2 | A | AC-005, AC-034 | Import markup in observation text. Export contains escaped text only with no executable content or remote assets. | Pending |
-| T12-1 | A | AC-005, AC-021, AC-024 | Reject wrong Host, cross-origin, missing or invalid session header for reads and actions. No GET side effects, debug traces or sensitive logs. | Pending |
+| T12-1 | A | AC-005, AC-021, AC-024 | Reject wrong Host, cross-origin, missing or invalid session header for reads and actions. No GET side effects, debug traces or sensitive logs. | [Shell checks passed](../evidence/lifecycle-register.md#is-006-local-dashboard). Repeat as routes are added. |
 | T12-2 | M | AC-002, AC-004, AC-005, AC-041 | Inspect loopback binding, network behavior, hostile text rendering, shutdown and log privacy during standard-user offline import and demo. No external requests or live actions. | Pending |
+| T12-3 | A | AC-005, AC-041 | In a local browser verify bounded retries, session reuse, manual retry, invalidation and Exit with a pending check. Verify real loopback exchange, overview and shutdown separately. | [Shell results](../evidence/lifecycle-register.md#is-006d1-pr-2-review). Browser cases skip if Chrome, Chromium and Edge are unavailable. |
 | T13-1 | M | AC-006, AC-007, AC-008, AC-009 | On reference laptop measure launch to usable UI, bundled analysis duration, peak app memory excluding browser and full walkthrough. Compare to 30 s, 10 s, below 1 GB and five minutes respectively. | Pending |
 | T14-1 | M | AC-036, AC-037, AC-038, AC-042 | Review authorized public release and history, source, AGENTS.md, tests, local automation and hosted status. Follow setup and compare limitations to actual validation. | Pending |
 | T14-2 | M | AC-039, AC-040, AC-041 | Inspect eight-stage archive, usage gaps, public identity, sanitized content and final bytes at most 10,000,000. Reject secrets and real operational artifacts. | Pending |

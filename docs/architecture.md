@@ -29,6 +29,12 @@ flowchart TD
 4. Validate source format and provenance, normalize identities and timestamps, preserve missing values, evaluate rules per check, correlate supported relationships and retain a snapshot. Compare snapshots on request. Both views and reports use the same computed results.
 5. Export one self-contained UTF-8 HTML report with scope, synthetic label when applicable, executive impact and remaining uncertainty followed by technical details, rule and evidence references, times, recommendations and comparison. No scripts, remote links loaded automatically or hidden raw data.
 
+### Local shell lifecycle
+
+The launcher owns one server. After readiness, a short-lived spawned process calls the default browser. The launch URL travels to the helper through the multiprocessing pipe. Uvicorn checks the helper's exit code and ten-second deadline alongside normal shutdown requests. The launcher releases the helper on success, failure, Ctrl+C or dashboard shutdown and forcibly stops only its own pending helper when necessary. The browser remains user-owned. Service-only mode skips the helper.
+
+The dashboard checks the protected overview every 15 seconds after a successful read. A failed read retains the session in memory and retries after 1, 2 and 4 seconds with a five-second timeout per request. After exhaustion, a manual retry starts a fresh check. HTTP 401 or 403 ends the session. Confirmed Exit cancels polling and pending reads. A missing shutdown acknowledgement leaves the result uncertain and offers a manual read or Ctrl+C. Neither POST is automatically repeated.
+
 ## Proposed layout (future files only)
 
 ```text
