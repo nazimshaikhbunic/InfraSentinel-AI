@@ -6,7 +6,7 @@ See [authoritative definitions](requirements.md) and [component boundaries](arch
 
 | Test | Component | Functional and diagnostic IDs | Constraints | Acceptance | Implementation | Validation |
 | --- | --- | --- | --- | --- | --- | --- |
-| T01 | Launcher and package | Cross-cutting | NFR-001, NFR-002, NFR-004, NFR-005, NFR-006, NFR-007, NFR-008, NFR-014, NFR-040 | AC-001, AC-003, AC-036, AC-042 | [Python launcher](../src/infrasentinel/launcher.py). Package pending | [T01-3 launcher tests](../tests/test_launcher.py) and [handoff evidence](../evidence/lifecycle-register.md#is-006d1-pr-2-review). Manual cases pending |
+| T01 | Launcher and package | Cross-cutting | NFR-001, NFR-002, NFR-004, NFR-005, NFR-006, NFR-007, NFR-008, NFR-014, NFR-040 | AC-001, AC-003, AC-036, AC-042 | [Python launcher](../src/infrasentinel/launcher.py), [entry point](../src/__main__.py) and [one-folder shell](../packaging/InfraSentinel-AI.spec) | [T01-3 launcher](../tests/test_launcher.py), [T01-4 startup](../tests/test_entrypoint.py) and [packaged checks](../packaging/test_portable.py). [Local evidence](../evidence/lifecycle-register.md#is-007b-portable-shell). Manual cases and release resources pending |
 | T02 | Dashboard and demo | FR-001, FR-002, FR-003, FR-052 | NFR-033, NFR-034, NFR-035 | AC-002, AC-004, AC-006, AC-025 | [Empty dashboard](../src/infrasentinel/web/index.html). Assessments pending | [IS-006 visual checks](../evidence/lifecycle-register.md#is-006-local-dashboard). Demo pending |
 | T03 | Importer and normalizer | FR-004, FR-005, FR-006, DIAG-010 | NFR-012, NFR-017, NFR-027, NFR-032 | AC-016, AC-017, AC-018, AC-025 | Pending | Pending |
 | T04 | Local assessment store | FR-007, FR-008, FR-009 | NFR-022, NFR-037 | AC-014, AC-016, AC-026, AC-041 | Pending | Pending |
@@ -21,6 +21,10 @@ See [authoritative definitions](requirements.md) and [component boundaries](arch
 | T13 | Performance | Cross-cutting | NFR-009, NFR-010, NFR-011 | AC-006, AC-007, AC-008, AC-009 | Pending | Pending |
 | T14 | Repository and evidence | Cross-cutting | NFR-030, NFR-038, NFR-039, NFR-040 | AC-036, AC-037, AC-038, AC-039, AC-040, AC-041, AC-042 | Pending | Pending |
 | T15 | Optional modules and UI | FR-010, FR-017, FR-026, FR-027, FR-028, FR-039, FR-060, FR-061, DIAG-006, DIAG-011, DIAG-012, DIAG-013, DIAG-014 | NFR-036 | AC-010, AC-019, AC-034 | Pending | Pending |
+
+## IS-007B scope
+
+[Build and fallback instructions](../packaging/README.md) and [local results](../evidence/lifecycle-register.md#is-007b-portable-shell) support T01 (NFR-002, NFR-004 through NFR-008, NFR-014, NFR-040), T12 (NFR-022, NFR-023, NFR-028, NFR-029) and T14 (NFR-030, NFR-038, NFR-039). T01-4 covers only shell portions of AC-001, AC-003, AC-005 and AC-042. T12 session regression includes the frozen helper with a synthetic browser substitute. T13 AC-007 requires a usable browser screen. No inference from console timing. NFR-001, clean Windows acceptance, final demo and report resources, and release publication (AC-036) remain open.
 
 ## Planned checks
 

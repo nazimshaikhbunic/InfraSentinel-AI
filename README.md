@@ -6,11 +6,25 @@ A Windows administrator may have a replication error, a failed DNS lookup and a 
 
 InfraSentinel AI is a planned portable Windows application for Active Directory administrators, Windows operations teams and support engineers. It will connect findings to source observations and produce a management summary alongside technical evidence.
 
-**Status — BUILD.** IS-006 provides a local dashboard shell. The connection indicator describes the local service only. All assessments and findings remain unavailable. No collector, diagnostic engine or portable package is included.
+**Status — BUILD.** IS-007 packages the local dashboard shell for Windows. The connection indicator describes the local service only. Assessments, findings, reports and collection remain unavailable. This is a local build for review. No release has been published.
 
 ## Run the dashboard on Windows
 
-After [development setup](#windows-development-setup), open Windows PowerShell in the repository root and run
+**Portable folder.** Keep `InfraSentinel-AI.exe` and the entire `_internal` directory together. Open PowerShell in the copied folder and run
+
+```powershell
+.\InfraSentinel-AI.exe
+```
+
+**Build from source.** After [development setup](#windows-development-setup), run the following in the repository root. Stop any previous copy first. The command replaces the generated `dist\InfraSentinel-AI` folder. Keep personal files outside it.
+
+```powershell
+.\.venv\Scripts\python.exe -m PyInstaller --noconfirm .\packaging\InfraSentinel-AI.spec
+```
+
+See the [packaging guide](packaging/README.md) for rebuilds, verification and troubleshooting. Local checks cover Windows 11 x64 on the development machine. Clean offline Windows without Python, Windows 10 Home and Windows Server remain unverified.
+
+**Python fallback.** From the repository root with the same development setup, run
 
 ```powershell
 .\.venv\Scripts\python.exe .\src
@@ -24,7 +38,7 @@ If **Reconnecting** appears, keep the tab open. The dashboard retains its sessio
 
 For **Session rejected** or a lost tab, stop any running service and relaunch. If the default browser handoff stalls for ten seconds, the launcher stops the local service and reports the timeout. Close any late tab, check the default browser and relaunch. Ctrl+C also works while the browser is opening.
 
-Use a trusted single-user Windows session. The browser removes the one-time launch code from the address bar and keeps the session only in memory. Do not share the launch URL. Refreshing or duplicating the tab cannot start another session. Stop the service and rerun the command to reconnect. If startup fails, check the default browser, local application permissions and files under `src/infrasentinel/web`. Local binding cannot protect against hostile software on the same machine.
+Use a trusted single-user Windows session. The browser removes the one-time launch code from the address bar and keeps the session only in memory. Do not share the launch URL. Refreshing or duplicating the tab cannot start another session. Stop the service and rerun the command to reconnect. If startup fails, check the default browser, local application permissions and files under `_internal\infrasentinel\web` (portable) or `src\infrasentinel\web` (source). Local binding cannot protect against hostile software on the same machine.
 
 ## Run the automated checks
 
@@ -34,7 +48,7 @@ From the same folder run
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Tests use synthetic requests in memory and temporary loopback listeners. They require local socket access. Browser interaction tests use an isolated headless Chrome, Chromium or Edge profile and skip if no supported browser is found. A 30-second per-test timeout ends a stalled run. See the [shell review record](evidence/lifecycle-register.md#is-006d1-pr-2-review) for results. Manually verify default browser handoff, keyboard navigation, display scaling, Exit and Ctrl+C as a standard user with internet disconnected. Check that browser requests stay on the selected local origin. Packaging and complete offline workflows need separate validation.
+Tests use synthetic requests in memory and temporary loopback listeners. They require local socket access. Browser interaction tests use an isolated headless Chrome, Chromium or Edge profile and skip if no supported browser is found. A 30-second per-test timeout ends a stalled run. See the [shell review record](evidence/lifecycle-register.md#is-006d1-pr-2-review) for results. Manually verify default browser handoff, keyboard navigation, display scaling, Exit and Ctrl+C as a standard user with internet disconnected. Check that browser requests stay on the selected local origin. Run the [post-build checks](packaging/README.md#check-the-build) separately against a fresh package. Complete offline workflows remain pending.
 
 ## Windows development setup
 
@@ -95,6 +109,6 @@ The local browser dashboard will show coverage, severity, evidence, probable exp
 
 The target release is a Windows executable with supporting resources and a documented Python fallback. Demo and import should need neither elevation nor internet. Live collection requires separately approved internal access and local prerequisites. No cloud AI, telemetry, stored credentials or automatic remediation is planned.
 
-Public examples must be synthetic. Keep operational exports and reports in their approved environment. A pass will apply only to assessed checks. Packaging, performance, Windows compatibility and real environment behavior await validation.
+Public examples must be synthetic. Keep operational exports and reports in their approved environment. A pass will apply only to assessed checks. Final packaging, performance, wider Windows compatibility and real environment behavior await validation.
 
 [Requirements](docs/requirements.md) · [Architecture](docs/architecture.md) · [Decisions](docs/decisions.md) · [Roadmap](docs/roadmap.md) · [Traceability](docs/traceability.md) · [Evidence procedures](evidence/README.md) · [Lifecycle register](evidence/lifecycle-register.md)
