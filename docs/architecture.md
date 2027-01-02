@@ -35,13 +35,14 @@ The launcher owns one server. After readiness, a short-lived spawned process cal
 
 The dashboard checks the protected overview every 15 seconds after a successful read. A failed read retains the session in memory and retries after 1, 2 and 4 seconds with a five-second timeout per request. After exhaustion, a manual retry starts a fresh check. HTTP 401 or 403 ends the session. Confirmed Exit cancels polling and pending reads. A missing shutdown acknowledgement leaves the result uncertain and offers a manual read or Ctrl+C. Neither POST is automatically repeated.
 
-## Proposed layout (future files only)
+## Application layout and planned components
 
 ```text
 src/infrasentinel/
   launcher.py       process lifetime and browser
   api.py            local routes and session checks
   models.py         typed normalized contracts
+  json_v1.py        bounded observation decoding and serialization
   adapters/         demo, import, live and shared normalization
   rules/            replication, DNS, PTR and DC readiness
   correlate.py      documented supporting relationships
@@ -76,14 +77,15 @@ Define an English CSV profile with explicit headers and UTF-8 with optional BOM 
 
 ## Normalized contracts v1
 
-Design sketch. IDs are opaque strings scoped to a snapshot unless stated otherwise. Times are offset-aware ISO 8601 converted to UTC with original zone retained. Unknown values remain explicit with a reason. IDs and file timestamps alone never prove identity or freshness.
+See the [implemented JSON v1 reference](evidence-v1.md) for IS-008 field names, limits and examples. The table also describes later components. IDs are opaque strings scoped to a snapshot unless stated otherwise. Times are offset-aware ISO 8601 converted to UTC with original offset retained. Unknown values remain explicit with a reason. IDs and file timestamps alone never prove identity or freshness.
 
 | Record | Proposed fields and invariants |
 | --- | --- |
-| Assessment | schemaVersion, assessmentId, environmentKey, origin (synthetic or operational), mode, collectedFrom/To, importedAt, ruleSetVersion, systems, expectedScope, statuses, evidence, checks, findings. Preserve synthetic origin through reimport. Unknown origin cannot establish comparability. |
+| Assessment | schemaVersion, assessmentId, environmentKey, environmentSource, origin (synthetic or operational), mode, optional sourceAssessmentId and sourceMode, collectedFrom/To, importedAt, ruleSetVersion, systems, expectedScope, statuses and evidence. Preserve synthetic origin through reimport. Only local Evaluation holds checks and findings. Unknown origin cannot establish comparability. |
 | Affected system | systemKey, environmentKey, stableDirectoryId if known, canonical FQDN, role, selected addresses. Prefer verified stable IDs. Use unambiguous canonical names within one environment when no stronger ID exists. Conflicts block matching. |
-| Collection status | targetKey, checkId, attemptedAt, tool, state (collected, partial, unavailable, denied, timeout, error, skipped), reason, completeness. Track requested checks even when absent. Collection success is independent of check health. |
-| Evidence | evidenceId, systemKey, relation if applicable, kind, observedAt, source and row locator, statusRef, typed value, context (resolver, vantage, zone, expected name), quality. Keep only necessary observations. |
+| Expected scope | scopeKey, targetKey and checkId with replication relation or DNS context where applicable. Keep direction, partners, partition or query, resolver, vantage, zone and expectation even when observations are absent. |
+| Collection status | statusId, scopeKey, targetKey, checkId, attemptedAt, tool, state (collected, partial, unavailable, denied, timeout, error, skipped), reason, completeness. Track requested checks even when absent. Collection success is independent of check health. |
+| Evidence | evidenceId, systemKey, kind, observedAt, source and row locator, statusRef, typed value, quality and optional reason. Follow statusRef to the matching scope. Keep only necessary observations. |
 | Diagnostic rule | ruleId, version, compatibleVersions, requiredKinds, scopeKey, freshness policy, evaluator, severity policy, explanation and recovery proof. Bundled trusted definitions only. |
 | Check evaluation | ruleId and version, scopeKey, state (pass, fail, unknown, excluded), evidenceIds and reason. Keep successful checks to prove later changes. |
 | Diagnostic finding | findingId, rule reference, affected keys, severity, classification, observed facts, evidenceIds, hypothesis and limitations, recommendation references. A hypothesis may be absent. |
@@ -127,6 +129,8 @@ Compare the union of prior and current check keys including passes, requested sc
 ## Snapshot compatibility
 
 Store schemaVersion as integer 1. Reject missing or unsupported versions before evaluation. No implicit migration or SQLite. Generate a local UUID assessmentId per capture, preserve source identity separately and never overwrite by imported ID. Reimporting the same capture never advances observedAt. Record UTC capture interval, import time and per-fact source time with original offset. Keep unknown times explicitly unknown. Compare only relevant source times.
+
+IS-008 implements the observation boundary and local storage only. The [store](../src/infrasentinel/store.py) flushes a temporary file beside the destination and uses a Windows rename that fails if the name exists. Reads check the namespace, local UUID and full v1 contract. The [decoder](../src/infrasentinel/json_v1.py) accepts bytes only. No API route, collection or rule execution is attached. Future code must validate local evaluation references against the reopened assessment.
 
 Keep stored evidence and original rule version immutable by application convention. Revalidate inputs and recompute derived results separately with a recorded evaluator version. Never trust supplied results. For MVP require identical evaluation semantics and original rule versions across both sides and the running engine. If unavailable, retain the originals and mark comparison non-comparable. A missing identity or time cannot verify recovery. Reject replay as subsequent proof.
 

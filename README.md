@@ -6,7 +6,7 @@ A Windows administrator may have a replication error, a failed DNS lookup and a 
 
 InfraSentinel AI is a planned portable Windows application for Active Directory administrators, Windows operations teams and support engineers. It will connect findings to source observations and produce a management summary alongside technical evidence.
 
-**Status — BUILD.** IS-007 packages the local dashboard shell for Windows. The connection indicator describes the local service only. Assessments, findings, reports and collection remain unavailable. This is a local build for review. No release has been published.
+**Status — BUILD.** IS-007 packages the local dashboard shell for Windows. IS-008 adds [JSON v1 evidence and local snapshots](docs/evidence-v1.md) for Python callers. The connection indicator describes the local service only. Dashboard assessments, findings, reports and collection remain unavailable. No release has been published.
 
 ## Run the dashboard on Windows
 
@@ -47,6 +47,8 @@ From the same folder run
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 ```
+
+To check only the evidence contracts and storage, run `.\.venv\Scripts\python.exe -m pytest -q tests/test_models.py tests/test_store.py`. These checks use fictional data and temporary storage. Application snapshots belong under `%LOCALAPPDATA%\InfraSentinel-AI\snapshots\v1` in separate synthetic and operational folders. They persist until manually removed. See [retention and removal](docs/evidence-v1.md#storage-and-removal).
 
 Tests use synthetic requests in memory and temporary loopback listeners. They require local socket access. Browser interaction tests use an isolated headless Chrome, Chromium or Edge profile and skip if no supported browser is found. A 30-second per-test timeout ends a stalled run. See the [shell review record](evidence/lifecycle-register.md#is-006d1-pr-2-review) for results. Manually verify default browser handoff, keyboard navigation, display scaling, Exit and Ctrl+C as a standard user with internet disconnected. Check that browser requests stay on the selected local origin. Run the [post-build checks](packaging/README.md#check-the-build) separately against a fresh package. Complete offline workflows remain pending.
 

@@ -14,7 +14,8 @@ Source for Understand is the user's project discussion, IS-001A and explicit IS-
 | Build | IS-006 | Shell implemented | Launch a protected local dashboard | Owner authorized the shell only. Codex built and tested local startup, session controls, navigation and shutdown. Packaging pending. |
 | Test | IS-006D.1 | Shell regression | Exercise connection recovery and launcher lifecycle | [Local synthetic checks](#is-006d1-pr-2-review). Owner retest pending. |
 | Review | IS-006D.1 | Corrections in working tree | Address two P2 comments on PR #2 | [Review and corrective work](#is-006d1-pr-2-review). GitHub re-review pending. |
-| Build | IS-007B | Local package built, owner review pending | Freeze and check the IS-006 shell | [One-folder bundle and local results](#is-007b-portable-shell). No release authorized. |
+| Build | IS-007B | Owner reported merge | Freeze and check the IS-006 shell | [One-folder bundle and local results](#is-007b-portable-shell). No release authorized. |
+| Build | IS-008B | Implemented locally, owner review pending | Model and persist versioned observations | [JSON v1 and synthetic checks](#is-008b-evidence-snapshots). No dashboard integration. |
 | Document | Pending | Pending | Pending | Pending |
 | Ship | Pending | Pending | Pending | Pending |
 | Automate | Pending | Pending | Pending | Pending |
@@ -124,3 +125,23 @@ The full working-tree run of `.\.venv\Scripts\python.exe -m pytest -q` reported 
 **Test corrections.** Initial console checks encountered an unexpected participant count, a sender failure, a missed interruption and the sender receiving its own event. The final test isolates the app, verifies both participants, enables Ctrl+C inheritance in the test runner and protects the sender. A one-second reconnect probe did not establish refusal. A five-second bound allowed explicit connection refusal. No Windows policy or firewall change.
 
 **Review and limits.** Reviewed source, documentation, ignored outputs and synthetic checks for scope and privacy. No infrastructure inputs, queries, real browser session values, local user paths or raw logs in this record. No DEV validation. Manual browser launch, keyboard Ctrl+C, disconnected standard-user operation, clean Windows without developer tools, Windows 10 Home, Windows Server and final release resources remain pending. No acceptance criterion closed. Model selection, effort, rationale, usage and overall task duration unavailable.
+
+## IS-008B evidence snapshots
+
+**2 January 2027 · Build.** The owner reported IS-007 merged and authorized only IS-008 implementation, validation and documentation. Codex verified clean branch `build/IS-008-evidence-models` at `a02c8e3e0114cd8b8fb15535dfdaf993a0c7cffd` (PR #3 merge), read the baseline, inspected the shell and tests, edited the working tree and ran local PowerShell and pytest checks. Results below cover uncommitted work. Owner review pending.
+
+**Interaction summary (paraphrased).** Preserve provenance and uncertainty across saves without trusting imported verdicts. The [models](../src/infrasentinel/models.py) separate observations from local evaluations. [Bounded JSON](../src/infrasentinel/json_v1.py) and the [store](../src/infrasentinel/store.py) retain source times, original rules, coverage and references under fresh local IDs. Review identified an overly restrictive hostname check for replication aliases. CNAME queries now allow the `_msdcs` label. Additional cases address unrelated zone coverage and incomplete proof. See [README](../README.md), [reference](../docs/evidence-v1.md), [architecture](../docs/architecture.md), [plan](../docs/implementation-plan.md), [cases](../docs/test-plan.md) and [requirement links](../docs/traceability.md#is-008b-scope).
+
+**Local automated evidence.** Windows 11 x64 build 26300 (Home per owner), Windows PowerShell 5.1, project Python 3.13.3, Pydantic 2.14.4 and pytest 9.2.0. Only [synthetic Northstar data](../tests/fixtures/synthetic/replication-v1.json), temporary storage and local shell requests. Socket-dependent runs used local access outside the sandbox.
+
+| Check | Expected and observed |
+| --- | --- |
+| T04-1 and T04-2 plus JSON portion of T03-2 | Final focused `python -m pytest -q -p no:cacheprovider tests/test_models.py tests/test_store.py --tb=short` reported **121 passed in 6.13 s**. [Model tests](../tests/test_models.py) exercised typed values, missing proof, invalid references, unsupported versions, hostile fields and limits. [Storage tests](../tests/test_store.py) reopened two snapshots, preserved partial and denied coverage and kept original times through two imports. Forced synchronization and publication failures and a UUID collision preserved the previous file. Both namespace labels used fictional data. |
+| Supplemental synthetic probe | An in-memory Python check varied each of 57 field or list positions in the fixture with 13 substitutions including nulls, wrong types and malformed strings. Of 741 variants, 736 raised a controlled evidence error. All five accepted variants round-tripped. This probe checked error handling and round trips only. |
+| Existing source regression | The four unchanged API, dashboard, entry point and launcher modules under tests reported **32 passed in 69.95 s**. |
+| Combined source run | Project Python with `-m pytest -q` reported **153 passed in 71.56 s**, no skips or failures. |
+| Existing IS-007 shell only | The executable SHA-256 matched the [IS-007B record](#is-007b-portable-shell). `python -m pytest -q -s .\packaging\test_portable.py` reported **2 passed in 23.81 s** on temporary copies. Missing assets, loopback readiness, protected overview, matching dashboard assets, console interruption and shutdown were exercised. No rebuild or frozen IS-008 validation. |
+
+**Review.** Inspected the diff and new files for scope and privacy. A local scan of additions found only documentation-range IPv4 examples and no matches for the checked user-directory, email, private-key, credential assignment or HTTP URL patterns. The reference JSON matched the fixture observation. Whitespace checks covered 13 files and 129 relative documentation links resolved. These checks do not replace release review.
+
+**Limits.** No dashboard, launcher, API, dependency or packaging changes. No diagnostic rules, live activity, import UI, CSV, comparison or authorized DEV validation. Local files remain editable plaintext. The source time, identity and origin claims in a well-formed input are unauthenticated. T04 provides storage evidence only. No full acceptance criterion closed. Raw outputs, private paths and session values omitted. Model selection, effort, rationale, usage and overall duration unavailable. No commit or publication.

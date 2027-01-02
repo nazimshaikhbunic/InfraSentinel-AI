@@ -8,8 +8,8 @@ See [authoritative definitions](requirements.md) and [component boundaries](arch
 | --- | --- | --- | --- | --- | --- | --- |
 | T01 | Launcher and package | Cross-cutting | NFR-001, NFR-002, NFR-004, NFR-005, NFR-006, NFR-007, NFR-008, NFR-014, NFR-040 | AC-001, AC-003, AC-036, AC-042 | [Python launcher](../src/infrasentinel/launcher.py), [entry point](../src/__main__.py) and [one-folder shell](../packaging/InfraSentinel-AI.spec) | [T01-3 launcher](../tests/test_launcher.py), [T01-4 startup](../tests/test_entrypoint.py) and [packaged checks](../packaging/test_portable.py). [Local evidence](../evidence/lifecycle-register.md#is-007b-portable-shell). Manual cases and release resources pending |
 | T02 | Dashboard and demo | FR-001, FR-002, FR-003, FR-052 | NFR-033, NFR-034, NFR-035 | AC-002, AC-004, AC-006, AC-025 | [Empty dashboard](../src/infrasentinel/web/index.html). Assessments pending | [IS-006 visual checks](../evidence/lifecycle-register.md#is-006-local-dashboard). Demo pending |
-| T03 | Importer and normalizer | FR-004, FR-005, FR-006, DIAG-010 | NFR-012, NFR-017, NFR-027, NFR-032 | AC-016, AC-017, AC-018, AC-025 | Pending | Pending |
-| T04 | Local assessment store | FR-007, FR-008, FR-009 | NFR-022, NFR-037 | AC-014, AC-016, AC-026, AC-041 | Pending | Pending |
+| T03 | Importer and normalizer | FR-004, FR-005, FR-006, DIAG-010 | NFR-012, NFR-017, NFR-027, NFR-032 | AC-016, AC-017, AC-018, AC-025 | [JSON byte validator](../src/infrasentinel/json_v1.py). Adapters pending | [T03-2 JSON subset](../tests/test_models.py). CSV and end-to-end import pending |
+| T04 | Local assessment store | FR-007, FR-008, FR-009 | NFR-022, NFR-037 | AC-014, AC-016, AC-026, AC-041 | [V1 models](../src/infrasentinel/models.py) and [store](../src/infrasentinel/store.py) | [T04-1 and T04-2 synthetic results](../evidence/lifecycle-register.md#is-008b-evidence-snapshots) |
 | T05 | Collector | FR-011, FR-012, FR-013, FR-014, FR-015, FR-016 | NFR-003, NFR-013, NFR-020, NFR-024, NFR-025, NFR-026 | AC-020, AC-021, AC-022, AC-023, AC-024, AC-025 | Pending | Pending |
 | T06 | Rules for replication and DNS | FR-018, FR-019, FR-020, FR-021, FR-022, DIAG-001, DIAG-002, DIAG-003, DIAG-004 | NFR-015, NFR-021, NFR-036, NFR-039 | AC-010, AC-011, AC-016, AC-019 | Pending | Pending |
 | T07 | PTR rule | FR-023, FR-024, DIAG-005 | NFR-017, NFR-020 | AC-010, AC-012, AC-013, AC-019 | Pending | Pending |
@@ -21,6 +21,12 @@ See [authoritative definitions](requirements.md) and [component boundaries](arch
 | T13 | Performance | Cross-cutting | NFR-009, NFR-010, NFR-011 | AC-006, AC-007, AC-008, AC-009 | Pending | Pending |
 | T14 | Repository and evidence | Cross-cutting | NFR-030, NFR-038, NFR-039, NFR-040 | AC-036, AC-037, AC-038, AC-039, AC-040, AC-041, AC-042 | Pending | Pending |
 | T15 | Optional modules and UI | FR-010, FR-017, FR-026, FR-027, FR-028, FR-039, FR-060, FR-061, DIAG-006, DIAG-011, DIAG-012, DIAG-013, DIAG-014 | NFR-036 | AC-010, AC-019, AC-034 | Pending | Pending |
+
+## IS-008B scope
+
+[V1 reference](evidence-v1.md) and [execution record](../evidence/lifecycle-register.md#is-008b-evidence-snapshots) cover T04 on the development host. The [model cases](../tests/test_models.py) include `test_v1_round_trip`, `test_local_result_references`, `test_invalid_records`, `test_untrusted_fields_are_private` and `test_resource_limits`. The [storage cases](../tests/test_store.py) include `test_two_independent_snapshots`, `test_reimport_preserves_original_source_and_missing_data`, `test_interrupted_write`, `test_collision_never_replaces` and `test_revalidate_on_read`.
+
+T03-2 contributes to FR-005, FR-006, DIAG-010 and AC-017. The data shapes support future T05–T10 work on FR-015, FR-016, FR-018 through FR-025, FR-033, FR-034, FR-041 through FR-043 and FR-051. DIAG-001 through DIAG-005 and DIAG-007 through DIAG-009 have representation only. NFR-012, NFR-017 through NFR-020, NFR-023 through NFR-027, NFR-030, NFR-032, NFR-036 and NFR-039 also guide this boundary. No rule, collection, verdict, display, complete import or public artifact acceptance is implied. AC-014, AC-016, AC-026 and AC-041 remain open beyond the storage checks.
 
 ## IS-007B scope
 

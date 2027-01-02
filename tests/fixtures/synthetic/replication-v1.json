@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "assessmentId": "00000000-0000-4000-8000-000000000001",
+  "environmentKey": "northstar.example",
+  "environmentSource": "synthetic",
+  "origin": "synthetic",
+  "mode": "demo",
+  "collectedFrom": "2026-01-01T15:30:00+05:30",
+  "collectedTo": "2026-01-01T10:03:00Z",
+  "importedAt": null,
+  "ruleSetVersion": "example-1",
+  "systems": [
+    {
+      "systemKey": "hq",
+      "environmentKey": "northstar.example",
+      "stableDirectoryId": "00000000-0000-4000-8000-000000000002",
+      "fqdn": "HQ-DC01.northstar.example.",
+      "role": "dc",
+      "addresses": ["192.0.2.20"]
+    },
+    {
+      "systemKey": "branch",
+      "environmentKey": "northstar.example",
+      "fqdn": "branch-dc01.northstar.example",
+      "role": "dc"
+    }
+  ],
+  "expectedScope": [{
+    "scopeKey": "inbound",
+    "targetKey": "branch",
+    "checkId": "replication",
+    "relation": {
+      "sourceKey": "hq",
+      "destinationKey": "branch",
+      "direction": "inbound",
+      "partition": "DC=northstar,DC=example"
+    }
+  }],
+  "statuses": [{
+    "statusId": "s1",
+    "scopeKey": "inbound",
+    "targetKey": "branch",
+    "checkId": "replication",
+    "attemptedAt": "2026-01-01T10:01:00Z",
+    "tool": "synthetic",
+    "state": "collected",
+    "completeness": "complete"
+  }],
+  "evidence": [{
+    "evidenceId": "B1",
+    "systemKey": "branch",
+    "statusRef": "s1",
+    "kind": "replication",
+    "observedAt": "2026-01-01T15:30:00+05:30",
+    "source": "synthetic",
+    "locator": "row-1",
+    "quality": "complete",
+    "value": {"outcome": "failure", "errorCode": 8524}
+  }]
+}
