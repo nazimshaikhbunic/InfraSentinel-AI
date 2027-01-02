@@ -27,7 +27,9 @@ See the [lifecycle register](../evidence/lifecycle-register.md) for authorizatio
 | IS-024 | Document | 45 | Finalize sanitized evidence | 023 | evidence register and separate archive | T14 eight stages, real references, privacy review and size limit | docs: reconcile competition evidence | Medium, disclosure |
 | IS-025 | Ship | 30 | Publish and submit with authorization | 024 | release and submission record | Recheck downloadable bundle, public paths, evidence and required links. Record actual submission or blocker | docs: record release references | Medium, irreversible actions |
 
-**IS-007B checkpoint.** The [one-folder build and verification instructions](../packaging/README.md) implement ADR-07 for the IS-006 shell. See [local observations and pending checks](../evidence/lifecycle-register.md#is-007b-portable-shell). Owner review is pending. IS-023 still requires a fresh build with final resources and clean offline Windows evidence.
+**IS-007B checkpoint.** The [one-folder build and verification instructions](../packaging/README.md) implement ADR-07 for the IS-006 shell. See [local observations and pending checks](../evidence/lifecycle-register.md#is-007b-portable-shell). The owner reported the merge before IS-008B. IS-023 still requires a fresh build with final resources and clean offline Windows evidence.
+
+**IS-008B checkpoint.** [JSON v1](evidence-v1.md) implements the IS-008 model and local persistence scope under ADR-04. [T04 results](../evidence/lifecycle-register.md#is-008b-evidence-snapshots) await owner review. The byte validator is shared infrastructure for later adapters. Demo, Windows export parsing, evaluation and comparison remain separate tasks.
 
 Use the [test plan](test-plan.md) throughout. For multi-session tasks checkpoint at one hour. Split IS-015 into matching and verdicts, IS-016 into script review, adapter and timeout handling, IS-017 into assessment and comparison views. Review failed gates before proceeding. A blocked DEV check allows independent offline work but leaves live acceptance pending. Revalidate the actual release if the collector changes. No optional module has budget.
 
